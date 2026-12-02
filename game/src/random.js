@@ -1,8 +1,9 @@
-// A tiny seeded RNG (mulberry32) so one seed replays the same garden:
-// the same weather, the same pests, the same screenshots.
+// A seeded random source (mulberry32): one seed replays one garden —
+// the same weather, the same pests, the same screenshots, every time.
+
 export function createRandom(seed) {
   let a = seed >>> 0;
-  return {
+  const rng = {
     next() {
       a |= 0;
       a = (a + 0x6d2b79f5) | 0;
@@ -11,10 +12,11 @@ export function createRandom(seed) {
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     },
     int(n) {
-      return Math.floor(this.next() * n);
+      return Math.floor(rng.next() * n);
     },
     pick(list) {
-      return list[this.int(list.length)];
+      return list[rng.int(list.length)];
     },
   };
+  return rng;
 }
