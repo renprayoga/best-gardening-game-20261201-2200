@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kebun Nusa — Taman Empat Musim</title>
 <style>
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #2e4a22; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #2e2a22; }
   #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
   /* Read aloud, never shown: the status line screen readers announce. */
   #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 </style>
 </head>
 <body>
-<canvas id="game" aria-label="Kebun Nusa: tanam benih, siram dengan ember, panen saat siap, ikuti kalender empat musim"></canvas>
+<canvas id="game" aria-label="Kebun Nusa: tanam benih, siram dengan ember, dan panen saat siap"></canvas>
 <p id="status" role="status" aria-live="polite"></p>
 <script type="module" src="./src/main.js"></script>
 </body>
